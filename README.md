@@ -11,9 +11,9 @@ Personal [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plu
 | 3 | [`dsh-note`](packages/dsh-note/README.md) | Project memory **shared with Claude Code and pi** + per-session scratchpad + memory browser | `pi-note` |
 | 4 | [`dsh-recap`](packages/dsh-recap/README.md) | One-line session recap on demand, on resume, or after five idle minutes | `pi-recap` |
 | 5 | [`dsh-mermaid`](packages/dsh-mermaid/README.md) | Draw the Mermaid diagrams in a Chat message in a frame-wide viewer | Alma |
-| 6 | [`dsh-preset-pi`](packages/dsh-preset-pi/README.md) | An agent preset with pi's lean toolset: Standard's task tools, skills loaded only from your own skill directories | pi |
+| 6 | [`dsh-skill-filter`](packages/dsh-skill-filter/README.md) | Choose which skills this deployment offers — deny by skill name, provider, or source across the catalog, panel, and loads | |
 
-Every package ships the display resources the Plugins page reads without activating the plugin — `locale/en.json` + `locale/zh.json` (`meta.title`, `meta.description`) and `icon.svg` — and exports `Config` for its tunables, plus client copy registered through `@deepseek-ai/dsh-client-locale` so the UI follows Settings → Language. `dsh-preset-pi` is configuration-only (a `dsh.bundle.patch` plus its display resources) and ships no runtime code.
+Every package ships the display resources the Plugins page reads without activating the plugin — `locale/en.json` + `locale/zh.json` (`meta.title`, `meta.description`) and `icon.svg` — and exports `Config` for its tunables, plus client copy registered through `@deepseek-ai/dsh-client-locale` so the UI follows Settings → Language.
 
 ## What changed in the DSH-fitting pass
 
