@@ -1,0 +1,18 @@
+# dsh-skill-filter bundle patch: one Host row.
+#
+# The row has no profile configuration by default: with every list empty the
+# filter keeps the whole catalog. Disable what you do not want from your own
+# profile patch, addressed by this row's id:
+#
+#   - id: skill-filter
+#     name: dsh-skill-filter
+#     config:
+#       disabledProviders:
+#         - dsh-office
+#
+# Patterns are globs over skill names; `disabledProviders` and `disabledSources`
+# match the registry's own fields, so a deny entry covers skills a provider adds
+# later too.
+- insert:
+    - id: skill-filter
+      name: dsh-skill-filter

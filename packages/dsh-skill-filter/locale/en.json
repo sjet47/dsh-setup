@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skill filter",
+    "description": "Choose which skills this deployment offers: deny by skill name, provider, or source, across the model-visible catalog, the session skill panel, and skill loads."
+  }
+}

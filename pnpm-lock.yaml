@@ -155,6 +155,12 @@ importers:
         specifier: 3.18.5
         version: 3.18.5
 
+  packages/dsh-skill-filter:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: 3.18.5
+        version: 3.18.5
+
   packages/dsh-wakatime:
     dependencies:
       '@deepseek-ai/schemastery':
