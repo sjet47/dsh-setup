@@ -12,6 +12,7 @@ Personal [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plu
 | 4 | [`dsh-recap`](packages/dsh-recap/README.md) | One-line session recap on demand, on resume, or after five idle minutes | `pi-recap` |
 | 5 | [`dsh-mermaid`](packages/dsh-mermaid/README.md) | Draw the Mermaid diagrams in a Chat message in a frame-wide viewer | Alma |
 | 6 | [`dsh-skill-filter`](packages/dsh-skill-filter/README.md) | Choose which skills this deployment offers — deny by skill name, provider, or source across the catalog, panel, and loads | |
+| 7 | [`dsh-preset-lean`](packages/dsh-preset-lean/README.md) | An agent preset: Standard mode without glob/grep, goals, plan mode, todo, and plugin management, with skills kept but isolated from the bundled Office provider | |
 
 Every package ships the display resources the Plugins page reads without activating the plugin — `locale/en.json` + `locale/zh.json` (`meta.title`, `meta.description`) and `icon.svg` — and exports `Config` for its tunables, plus client copy registered through `@deepseek-ai/dsh-client-locale` so the UI follows Settings → Language.
 
