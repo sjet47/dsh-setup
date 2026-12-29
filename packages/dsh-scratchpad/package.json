@@ -1,7 +1,7 @@
 {
-  "name": "dsh-note",
+  "name": "dsh-scratchpad",
   "version": "0.1.0",
-  "description": "Per-session scratchpad directory ($DSH_NOTE_SCRATCHPAD_DIR) for dsh",
+  "description": "Per-session scratchpad directory ($DSH_SCRATCHPAD_DIR) for dsh",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

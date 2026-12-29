@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Session Scratchpad",
-    "description": "Per-session scratchpad directory ($DSH_NOTE_SCRATCHPAD_DIR) for scripts and temporary artifacts."
-  }
-}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "会话草稿目录",
+    "description": "按会话隔离的临时工作目录（$DSH_SCRATCHPAD_DIR），用于存放脚本、中间产物和调试输出。"
+  }
+}

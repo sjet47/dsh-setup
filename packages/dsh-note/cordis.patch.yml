@@ -1,4 +1,0 @@
-# dsh-note bundle patch: per-session scratchpad prompt injection and shell env.
-- insert:
-    - id: dsh-note
-      name: dsh-note

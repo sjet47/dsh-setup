@@ -8,7 +8,7 @@ Personal [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plu
 |---|---------|--------------|-------------|
 | 1 | [`dsh-mr`](packages/dsh-mr/README.md) | Current branch's GitLab MR / GitHub PR in the session header, plus `/mr` | `pi-mr` |
 | 2 | [`dsh-wakatime`](packages/dsh-wakatime/README.md) | WakaTime heartbeats for sessions, tools and AI line changes | `pi-wakatime` |
-| 3 | [`dsh-note`](packages/dsh-note/README.md) | Per-session scratchpad directory (`$DSH_NOTE_SCRATCHPAD_DIR`); project memory & browser moved to [`agent-mem`](https://github.com/sjet47/agent-mem) | `pi-note` |
+| 3 | [`dsh-scratchpad`](packages/dsh-scratchpad/README.md) | Per-session scratchpad directory (`$DSH_SCRATCHPAD_DIR`); project memory & browser moved to [`agent-mem`](https://github.com/sjet47/agent-mem) | `pi-scratchpad` |
 | 4 | [`dsh-recap`](packages/dsh-recap/README.md) | One-line session recap on demand, on resume, or after five idle minutes | `pi-recap` |
 | 5 | [`dsh-mermaid`](packages/dsh-mermaid/README.md) | Draw the Mermaid diagrams in a Chat message in a frame-wide viewer | Alma |
 | 6 | [`dsh-skill-filter`](packages/dsh-skill-filter/README.md) | Choose which skills this deployment offers — deny by skill name, provider, or source across the catalog, panel, and loads | |
@@ -38,7 +38,7 @@ A package with a browser half compiles `src/client.tsx` to CommonJS and wraps it
 ## dsh compatibility
 
 1. Every package declares `engines.dsh` as a caret range over the dsh line it was built against (`^0.2.1-rc.3`), so an rc or patch bump inside `0.2.x` keeps loading without an edit.
-2. The Host enforces that range at boot: an unsatisfied range makes it **skip the whole bundle** (`dsh: skipping profile bundle "dsh-note": Error: Plugin dsh-note@0.1.0 is incompatible with dsh …`) and the plugin disappears from the UI — no panel, no command, no route. `dsh plugin allow-version` only silences that gate; it does not fix a real API break.
+2. The Host enforces that range at boot: an unsatisfied range makes it **skip the whole bundle** (`dsh: skipping profile bundle "dsh-scratchpad": Error: Plugin dsh-scratchpad@0.1.0 is incompatible with dsh …`) and the plugin disappears from the UI — no panel, no command, no route. `dsh plugin allow-version` only silences that gate; it does not fix a real API break.
 3. After updating the dsh app, run `pnpm install` (this pulls the matching `@deepseek-ai/*` devDependencies used for type checking), then `pnpm run build && pnpm test && pnpm run smoke`. When dsh moves to a new minor, bump the root `devDependencies` and every `engines.dsh` together.
 4. Host rows and routes only come from the newly composed tree, so a version change needs a dsh restart; client bundles reload on their own.
 
@@ -68,7 +68,7 @@ Both paths only reach modules inside the profile directory or a linked package's
 From the Web **Plugins** page:
 
 1. **Add plugin** → **Install a third-party plugin**
-2. Enter an absolute local path (`link:/home/sjet/repo/dsh-setup/packages/dsh-note`), a Git address, or a published package name
+2. Enter an absolute local path (`link:/home/sjet/repo/dsh-setup/packages/dsh-scratchpad`), a Git address, or a published package name
 3. Install, then switch the new bundle **On**
 4. Restart dsh: client bundles reload through HMR, host rows (including a newly added `Config`) do not. Editing an existing plugin is different — see [Hot reloading a linked plugin](#hot-reloading-a-linked-plugin)
 
@@ -76,8 +76,8 @@ For a scratch profile during development:
 
 ```bash
 dsh --profile dev --from-default-profile web --dump-config   # create it
-dsh plugin --profile dev add link:/home/sjet/repo/dsh-setup/packages/dsh-note
-# append "dsh-note" to dsh.profile.bundles in ~/.dsh/profiles/dev/package.json
+dsh plugin --profile dev add link:/home/sjet/repo/dsh-setup/packages/dsh-scratchpad
+# append "dsh-scratchpad" to dsh.profile.bundles in ~/.dsh/profiles/dev/package.json
 dsh dev --port 33999 --no-open
 ```
 

@@ -6,7 +6,7 @@ import { scratchpadDirFor, scratchpadRoot } from '../lib/paths.js'
 import { buildPromptAppend } from '../lib/prompt.js'
 import { makeContext } from '../../../test/fake-ctx.mjs'
 
-const session = { id: `dsh-note-test-${Date.now()}`, header: { cwd: '/tmp' }, seq: 0 }
+const session = { id: `dsh-scratchpad-test-${Date.now()}`, header: { cwd: '/tmp' }, seq: 0 }
 const expectedScratchDir = scratchpadDirFor(session.id, scratchpadRoot())
 
 test('config exposes defaults', () => {
@@ -24,7 +24,7 @@ test('scratchpad dir is prepared with 0700 and injected without memory rules, co
     assert.equal(statSync(expectedScratchDir).mode & 0o777, 0o700)
 
     assert.equal(harness.sections.length, 1)
-    assert.equal(harness.sections[0].name, 'dsh-note:scratchpad')
+    assert.equal(harness.sections[0].name, 'dsh-scratchpad:scratchpad')
     assert.equal(harness.sections[0].interpolate, false)
 
     const text = harness.sections[0].text()
@@ -43,7 +43,7 @@ test('scratchpad dir is prepared with 0700 and injected without memory rules, co
   }
 })
 
-test('shellEnv resolves DSH_NOTE_SCRATCHPAD_DIR for the owning agent', () => {
+test('shellEnv resolves DSH_SCRATCHPAD_DIR for the owning agent', () => {
   const harness = makeContext(session)
   try {
     apply(harness.ctx)
@@ -112,9 +112,9 @@ test('unloading the plugin and disposing an agent clean up prompt sections', asy
 })
 
 test('buildPromptAppend substitutes <SCRATCH_DIR> and omits memory guidance', () => {
-  const block = buildPromptAppend('/tmp/pi-note-1000/s1')
+  const block = buildPromptAppend('/tmp/dsh-scratchpad-1000/s1')
   assert.ok(block.startsWith('\n\n# Scratchpad'))
-  assert.ok(block.includes('`/tmp/pi-note-1000/s1`'))
+  assert.ok(block.includes('`/tmp/dsh-scratchpad-1000/s1`'))
   assert.ok(!block.includes('<SCRATCH_DIR>'))
   assert.ok(!block.includes('# Memory'))
 })

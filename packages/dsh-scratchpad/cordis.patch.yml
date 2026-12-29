@@ -1,0 +1,4 @@
+# dsh-scratchpad bundle patch: per-session scratchpad prompt injection and shell env.
+- insert:
+    - id: dsh-scratchpad
+      name: dsh-scratchpad

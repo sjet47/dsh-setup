@@ -1,11 +1,11 @@
 /**
- * dsh-note — per-session scratchpad directory for DeepSeek Harness.
+ * dsh-scratchpad — per-session scratchpad directory for DeepSeek Harness.
  *
- * Project-level file-based memory, between-turn `MEMORY.md` refresh, `/memory`,
- * and the memory browser panel moved to `agent-mem`
- * (https://github.com/sjet47/agent-mem). This package now owns only the
- * session-scoped scratchpad directory and `$DSH_NOTE_SCRATCHPAD_DIR`.
- * @module dsh-note
+ * Formerly `dsh-note`: project-level file-based memory, between-turn
+ * `MEMORY.md` refresh, `/memory`, and the memory browser panel moved to
+ * `agent-mem` (https://github.com/sjet47/agent-mem). This package owns only
+ * the session-scoped scratchpad directory and `$DSH_SCRATCHPAD_DIR`.
+ * @module dsh-scratchpad
  */
 import z from '@deepseek-ai/schemastery'
 import type { Context, Fiber } from '@deepseek-ai/cordis'
@@ -16,10 +16,10 @@ import { scratchpadDirFor, scratchpadRoot } from './paths.js'
 import { prepareScratchpad } from './prepare.js'
 import { buildPromptAppend } from './prompt.js'
 
-export const name = 'note'
+export const name = 'scratchpad'
 
 /** Environment variable exported to shell calls for the session scratchpad. */
-export const SCRATCH_SHELL_VAR = 'DSH_NOTE_SCRATCHPAD_DIR'
+export const SCRATCH_SHELL_VAR = 'DSH_SCRATCHPAD_DIR'
 
 export interface Config {
   /** Keep the plugin loaded but stop injecting scratchpad prompt and env. */
@@ -59,7 +59,7 @@ export function apply(ctx: Context, config: Config = Config()): void {
       return record
     } catch (error) {
       ctx.logger.warn(
-        `dsh-note: cannot prepare scratchpad dir: ${error instanceof Error ? error.message : String(error)}`,
+        `dsh-scratchpad: cannot prepare scratchpad dir: ${error instanceof Error ? error.message : String(error)}`,
       )
       return undefined
     }
@@ -72,7 +72,7 @@ export function apply(ctx: Context, config: Config = Config()): void {
     const block = buildPromptAppend(record.scratchDir)
     record.fiber = payload.agent.ctx.inject(['systemPrompt'], (scoped) => {
       scoped.systemPrompt.section({
-        name: 'dsh-note:scratchpad',
+        name: 'dsh-scratchpad:scratchpad',
         order: 850,
         text: () => block,
         interpolate: false,
@@ -101,9 +101,9 @@ export function apply(ctx: Context, config: Config = Config()): void {
   // composition without dsh-shell-env still loads this plugin.
   ctx.inject(['shellEnv'], (scoped) => {
     scoped.shellEnv.register({
-      name: 'dsh-note',
+      name: 'dsh-scratchpad',
       variables: {
-        [SCRATCH_SHELL_VAR]: { description: 'Per-session scratch directory for dsh-note.' },
+        [SCRATCH_SHELL_VAR]: { description: 'Per-session scratch directory for dsh-scratchpad.' },
       },
       resolve: (execution) => {
         if (!config.enabled) return {}
@@ -115,5 +115,5 @@ export function apply(ctx: Context, config: Config = Config()): void {
     })
   })
 
-  ctx.logger.debug('dsh-note loaded')
+  ctx.logger.debug('dsh-scratchpad loaded')
 }

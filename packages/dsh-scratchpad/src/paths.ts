@@ -1,9 +1,9 @@
-// Pure path math for dsh-note's per-session scratchpad.
+// Pure path math for dsh-scratchpad's per-session scratchpad.
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 /** prefix of the per-user scratchpad root under the tmpdir */
-export const SCRATCHPAD_ROOT_PREFIX = 'pi-note'
+export const SCRATCHPAD_ROOT_PREFIX = 'dsh-scratchpad'
 
 /** Numeric OS user id; 0 when the runtime does not expose it (non-POSIX). */
 export function currentUid(): number {
@@ -11,7 +11,7 @@ export function currentUid(): number {
 }
 
 /**
- * Scratchpad root under the shared tmpdir. Layout is `/tmp/pi-note-<uid>/`
+ * Scratchpad root under the shared tmpdir. Layout is `/tmp/dsh-scratchpad-<uid>/`
  * where `<uid>` is read as the numeric OS user id (process.getuid): the
  * scratchpad lives in the world-writable /tmp, so per-user isolation keeps
  * different users of one machine from colliding.
