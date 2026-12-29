@@ -1,5 +1,4 @@
-# dsh-note bundle patch: Host memory injection and routes; the browser panel is
-# declared through package.json `dsh.client`.
+# dsh-note bundle patch: per-session scratchpad prompt injection and shell env.
 - insert:
     - id: dsh-note
       name: dsh-note

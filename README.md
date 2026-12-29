@@ -8,7 +8,7 @@ Personal [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plu
 |---|---------|--------------|-------------|
 | 1 | [`dsh-mr`](packages/dsh-mr/README.md) | Current branch's GitLab MR / GitHub PR in the session header, plus `/mr` | `pi-mr` |
 | 2 | [`dsh-wakatime`](packages/dsh-wakatime/README.md) | WakaTime heartbeats for sessions, tools and AI line changes | `pi-wakatime` |
-| 3 | [`dsh-note`](packages/dsh-note/README.md) | Project memory **shared with Claude Code and pi** + per-session scratchpad + memory browser | `pi-note` |
+| 3 | [`dsh-note`](packages/dsh-note/README.md) | Per-session scratchpad directory (`$DSH_NOTE_SCRATCHPAD_DIR`); project memory & browser moved to [`agent-mem`](https://github.com/sjet47/agent-mem) | `pi-note` |
 | 4 | [`dsh-recap`](packages/dsh-recap/README.md) | One-line session recap on demand, on resume, or after five idle minutes | `pi-recap` |
 | 5 | [`dsh-mermaid`](packages/dsh-mermaid/README.md) | Draw the Mermaid diagrams in a Chat message in a frame-wide viewer | Alma |
 | 6 | [`dsh-skill-filter`](packages/dsh-skill-filter/README.md) | Choose which skills this deployment offers — deny by skill name, provider, or source across the catalog, panel, and loads | |
@@ -18,7 +18,7 @@ Every package ships the display resources the Plugins page reads without activat
 
 ## What changed in the DSH-fitting pass
 
-1. **Effective working directory.** dsh-mr and dsh-note read `ctx.workingDirectory`, falling back to the Session header, so a Session moved with the `working_directory` tool is looked up where it now works.
+1. **Effective working directory.** dsh-mr reads `ctx.workingDirectory`, falling back to the Session header, so a Session moved with the `working_directory` tool is looked up where it now works.
 2. **Frame-owned overlays.** Both panels render in the `shell.overlay` slot instead of `createPortal(document.body)`, once per Session, with `aria-modal`, initial focus, a Tab trap, and Escape handling.
 3. **Host config.** Every plugin exposes `Config` for its tunables (refresh window, idle delay, retention, disable switch) so a profile patch survives upgrades.
 4. **State hygiene.** Recap records are written atomically with `0600` in a `0700` directory and pruned by age; `/recap clear` also deletes the file, and dismiss persists. WakaTime uses its own state directory and log and prunes them.

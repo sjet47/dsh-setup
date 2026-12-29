@@ -37,7 +37,7 @@ const standardProps = {
 }
 
 /** Every package that ships a browser half. */
-const PACKAGES = ['dsh-mr', 'dsh-note', 'dsh-recap', 'dsh-mermaid']
+const PACKAGES = ['dsh-mr', 'dsh-recap', 'dsh-mermaid']
 
 /** A Chat publication with one Mermaid-bearing answer, so actions render. */
 const chatWithDiagram = {
